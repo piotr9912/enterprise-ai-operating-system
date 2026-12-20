@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {"id":"P-01","type":"person","name":"Anna Lis"},
+    {"id":"P-02","type":"person","name":"Jan Maj"},
+    {"id":"P-03","type":"person","name":"Ewa Nowak"},
+    {"id":"C-01","type":"company","name":"Lumen Studio"},
+    {"id":"C-02","type":"company","name":"Delta Office"},
+    {"id":"C-03","type":"company","name":"Orion Design"},
+    {"id":"FV-204","type":"invoice","name":"FV-204","cents":1476000,"currency":"PLN"},
+    {"id":"FV-315","type":"invoice","name":"FV-315","cents":615000,"currency":"PLN"},
+    {"id":"FV-408","type":"invoice","name":"FV-408","cents":984000,"currency":"PLN"},
+    {"id":"TX-101","type":"payment","name":"TX-101","cents":1476000,"currency":"PLN"},
+    {"id":"TX-102","type":"payment","name":"TX-102","cents":615000,"currency":"PLN"},
+    {"id":"TX-103","type":"payment","name":"TX-103","cents":800000,"currency":"PLN"},
+    {"id":"ACC-77","type":"account","name":"ACC-77"},
+    {"id":"ACC-89","type":"account","name":"ACC-89"}
+  ],
+  "edges": [
+    {"src":"P-01","dst":"C-01","kind":"represents","source":"Kartoteka dostawców · K-01"},
+    {"src":"P-02","dst":"C-02","kind":"represents","source":"Kartoteka dostawców · K-02"},
+    {"src":"P-03","dst":"C-03","kind":"represents","source":"Kartoteka dostawców · K-03"},
+    {"src":"C-01","dst":"FV-204","kind":"issued","source":"Rejestr faktur · FV-204"},
+    {"src":"C-02","dst":"FV-315","kind":"issued","source":"Rejestr faktur · FV-315"},
+    {"src":"C-03","dst":"FV-408","kind":"issued","source":"Rejestr faktur · FV-408"},
+    {"src":"FV-204","dst":"TX-101","kind":"paid_by","source":"Rozliczenia · R-101"},
+    {"src":"FV-315","dst":"TX-102","kind":"paid_by","source":"Rozliczenia · R-102"},
+    {"src":"FV-408","dst":"TX-103","kind":"paid_by","source":"Rozliczenia · R-103"},
+    {"src":"TX-101","dst":"ACC-77","kind":"credited","source":"Wyciąg · W-101"},
+    {"src":"TX-102","dst":"ACC-77","kind":"credited","source":"Wyciąg · W-102"},
+    {"src":"TX-103","dst":"ACC-89","kind":"credited","source":"Wyciąg · W-103"}
+  ]
+}

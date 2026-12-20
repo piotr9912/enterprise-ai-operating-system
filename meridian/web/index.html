@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Meridian · Financial Operations</title
+  ><link rel="stylesheet" href="style.css" />
+  <aside>
+    <div class="brand">
+      <svg width="35" height="35" viewBox="0 0 40 40">
+        <circle
+          cx="20"
+          cy="20"
+          r="16"
+          stroke="#76e3ca"
+          stroke-width="1.5"
+          fill="none"
+        />
+        <path d="M7 33L16 16L33 7L24 24Z" fill="#6fe1c8" />
+        <path d="M16 16L33 7L24 24Z" fill="#edfff8" /></svg
+      >Meridian
+    </div>
+    <small>OPERACJE FINANSOWE</small>
+    <nav id="nav"></nav>
+    <div class="local">
+      <b>● &nbsp; Tryb lokalny</b>
+      <div>Python · LangGraph · SQLite</div>
+    </div>
+  </aside>
+  <main>
+    <header class="row">
+      <select id="runs" aria-label="Wybór sprawy"></select
+      ><button id="refresh">Odśwież</button
+      ><button id="new" class="primary">＋ Nowa analiza</button>
+    </header>
+    <article>
+      <div class="between">
+        <div>
+          <div class="over" id="over">CENTRUM OPERACJI</div>
+          <h1 id="title">Przegląd sprawy</h1>
+        </div>
+        <div id="actions" class="row"></div>
+      </div>
+      <div role="status" id="status">Ładowanie przykładu…</div>
+      <div id="metrics"></div>
+      <div id="content"></div>
+      <footer>
+        Meridian · Środowisko demonstracyjne. Decyzje dotyczą notatek. Aplikacja
+        nie wykonuje przelewów ani księgowań.
+      </footer>
+    </article>
+  </main>
+  <dialog id="modal">
+    <div class="between">
+      <h2>Nowa analiza</h2>
+      <button id="close" aria-label="Zamknij">×</button>
+    </div>
+    <form id="inputs">
+      <label
+        >Przykład faktury<select id="demo">
+          <option value="orion">Orion Design · niedopłata</option>
+          <option value="invoice">Lumen Studio · wspólny rachunek</option>
+          <option value="delta">Delta Office · wspólny rachunek</option>
+          <option value="scan">Delta Office · skan OCR</option>
+          <option value="error">Orion Design · błąd kwoty brutto</option>
+        </select></label
+      >
+      <label
+        >Dział w budżecie<input
+          id="dept"
+          list="departments"
+          value="Operacje"
+          maxlength="40"
+          required
+      /></label>
+      <datalist id="departments">
+        <option>Operacje</option>
+        <option>Technologia</option>
+        <option>Doradztwo</option>
+      </datalist>
+      <details>
+        <summary>Własne dane testowe i wzory</summary>
+        <p>
+          Dodany plik zastąpi odpowiedni przykład. Pozostałe źródła zachowają
+          dane demonstracyjne.
+        </p>
+        <label
+          >Faktura PDF / PNG / JPG · 5 MB<input
+            type="file"
+            id="document"
+            accept=".pdf,.png,.jpg,.jpeg" /></label
+        ><a id="sample" href="/samples/orion" download="FV-408.pdf"
+          >Pobierz wzór faktury</a
+        >
+        <label
+          >Graf JSON · 150 KB<input
+            type="file"
+            id="network"
+            accept=".json" /></label
+        ><a href="/samples/network" download="graf.json">Pobierz graf</a>
+        <label
+          >Budżet XLSX · 2 MB<input
+            type="file"
+            id="workbook"
+            accept=".xlsx" /></label
+        ><a href="/samples/workbook" download="budzet.xlsx">Pobierz budżet</a>
+      </details>
+      <label
+        ><input type="checkbox" id="failure" /> Symuluj awarię rejestru przy
+        pierwszej próbie</label
+      >
+      <label
+        ><input type="checkbox" id="ai" /> Autor i recenzent AI · lokalny
+        Qwen</label
+      >
+      <p id="error" role="alert"></p>
+      <button class="primary" id="preview">Sprawdź dane</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</html>
